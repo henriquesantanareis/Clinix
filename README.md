@@ -35,3 +35,28 @@ funcionários e o agendamento feito por profissionais.
 Profissionais vinculados a um funcionário ativo podem agendar pacientes já
 cadastrados somente para si. A busca de pacientes mostra a próxima consulta
 futura; profissionais veem apenas pacientes que já atendem.
+
+## Publicar no GitHub Pages
+
+O workflow `.github/workflows/deploy-pages.yml` compila a versão Web do Flutter
+e publica automaticamente no GitHub Pages quando há alterações em
+`proj_clinix/` na branch `main`.
+
+Para ativar a publicação:
+
+1. No GitHub, abra **Settings → Pages** deste repositório.
+2. Em **Build and deployment → Source**, selecione **GitHub Actions**.
+3. Envie as alterações para a branch `main` ou execute **Deploy Flutter Web to
+   GitHub Pages** em **Actions → Run workflow**.
+4. Quando a execução terminar, abra **Settings → Pages** para acessar o link do
+   site. Para este repositório, o endereço será
+   `https://henriquesantanareis.github.io/Clinix/`.
+
+A configuração Supabase usada pelo app está em
+`proj_clinix/lib/config/supabase_config.dart`. A chave publicável é incorporada
+ao app Web e, por isso, fica visível no navegador; nunca use uma chave
+`service_role` ou outra chave secreta no cliente.
+
+Depois da publicação, configure a URL do Pages em **Supabase → Authentication →
+URL Configuration** como **Site URL** e adicione-a também à lista de URLs de
+redirecionamento permitidas para que os links de autenticação retornem ao app.
